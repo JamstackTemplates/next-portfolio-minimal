@@ -12,12 +12,15 @@ content editing, deployment and the optional Jamstacks contact form.
 
 ## Structure and content
 
-- `content/profile.ts` owns the profile, public email and social links.
+- `content/profile.ts` holds the bindable homepage headline and introduction, public email,
+  role, location and availability, plus the portfolio biography and social links.
+- `site.config.json` holds the portfolio name, search description and optional time zone.
+  Refresh the setup hashes after editing a reviewed source file.
 - `content/projects.ts` owns project cards and statically generated case studies. Owners
   can add or remove projects; keep slugs unique and URL-safe.
 - `public/` holds local images and downloadable assets. Keep image dimensions and alt text accurate.
 - Colours, fonts and spacing are tokens in `app/tailwind.input.css` (see Styling).
-- Keep content separate from `site.config.json`: Jamstacks may rewrite deployment fields there.
+- Keep long-form content and project records separate from the site configuration.
 
 ## Styling (Tailwind CSS v4)
 

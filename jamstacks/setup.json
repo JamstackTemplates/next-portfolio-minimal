@@ -1,0 +1,147 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Portfolio name",
+        "maxLength": 100,
+        "description": "Your name or the name you work under."
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce yourself and the work you do.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "role": {
+        "type": "string",
+        "title": "Professional role",
+        "maxLength": 100
+      },
+      "location": {
+        "type": "string",
+        "title": "Location or working area",
+        "maxLength": 120
+      },
+      "availability": {
+        "type": "string",
+        "title": "Availability note",
+        "maxLength": 100
+      }
+    }
+  },
+  "files": {
+    "content/profile.ts": "3bcd0145f79c6c66b60dba8ece5704707d8e277cca234913ef09ac3e2dc847bf",
+    "site.config.json": "e705198ac77b9ef0d2ea452279786a82f2b7041d0590a8d1fcfe1d39caa56dc1"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "headline": {
+      "file": "content/profile.ts",
+      "find": "\"Calm, durable software for small organisations.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/profile.ts",
+      "find": "\"I’m an independent designer and developer. I make field tools, design systems and public information that has to work for everyone — on old phones, in poor signal and in a hurry.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/profile.ts",
+      "find": "\"jane.doe@example.com\"",
+      "format": "tsValue"
+    },
+    "role": {
+      "file": "content/profile.ts",
+      "find": "\"Independent developer & interface designer\"",
+      "format": "tsValue"
+    },
+    "location": {
+      "file": "content/profile.ts",
+      "find": "\"Anytown — working remotely\"",
+      "format": "tsValue"
+    },
+    "availability": {
+      "file": "content/profile.ts",
+      "find": "\"Currently booking projects from early next quarter.\"",
+      "format": "tsValue"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/profile.ts",
+      "find": "\"/og.png\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "role"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/profile.ts",
+      "find": "\"I’m an independent designer and developer. I make field tools, design systems and public information that has to work for everyone — on old phones, in poor signal and in a hurry.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "role"
+      ],
+      "replace": "I make field tools, design systems and public information that has to work for everyone — on old phones, in poor signal and in a hurry."
+    }
+  ]
+}

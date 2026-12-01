@@ -32,17 +32,17 @@ No account, API key or network service is needed to run or build the portfolio. 
 
 ## Make it yours
 
-Edit these files — every page reads from them, so there are no duplicated strings to hunt down:
+The Jamstacks setup form fills in the public profile. Edit these files to continue customizing the portfolio.
 
 | File | What to change |
 | --- | --- |
-| [content/profile.ts](content/profile.ts) | Name, role, introduction, biography, public email, availability, strengths, skills, approach, experience, social links |
+| [content/profile.ts](content/profile.ts) | Headline, introduction, role, location, public email, availability, biography, strengths, skills, experience and social links |
 | [content/projects.ts](content/projects.ts) | Your projects. Each record becomes a card and a case study at `/work/{slug}/` |
 | `public/images/` | Project images. Reference them in `projects.ts` as `/images/...` with their real width and height |
-| `public/og.png` | 1200×630 social preview image |
+| `public/og.png` | Optional 1200×630 social preview artwork. Set `socialImagePath` in `content/profile.ts` after adding your own image |
 | `app/icon.svg` | Browser tab icon |
 | [app/tailwind.input.css](app/tailwind.input.css) | Colours, fonts and other customizations. Components are styled with Tailwind classes |
-| [site.config.json](site.config.json) | Site name/description and public deployment settings (see below) |
+| [site.config.json](site.config.json) | Portfolio name, search description, optional time zone and public deployment settings |
 
 Notes:
 
@@ -62,13 +62,16 @@ The default follows the device. Switching saves an explicit light/dark choice in
 
 ## Configuration
 
-`site.config.json` holds public deployment settings only. Jamstacks may rewrite this file when it sets up a repository for you; it never touches `content/`.
+Jamstacks writes the name, search description and optional time zone to `site.config.json`.
+The setup form also rewrites the reviewed profile literals in `content/profile.ts`. Role, location
+and availability can be left blank.
 
 ```json
 {
-  "name": "Jane Doe — Portfolio",
+  "name": "Jane Doe",
   "description": "Independent developer and designer. Selected work and project enquiries.",
   "domain": "",
+  "timeZone": "",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
 }
 ```

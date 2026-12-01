@@ -36,7 +36,7 @@ export default function ContactPage() {
                 Email is the best way to reach me. Send a short note about your project and I’ll reply with
                 a few questions or a time to talk.
               </p>
-              <p className="mt-6"><a className="button" href={`mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`}>Email {profile.name.split(' ')[0]}</a></p>
+              <p className="mt-6"><a className="button" href={`mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`}>Send an email</a></p>
             </div>
           )}
         </section>
@@ -44,7 +44,8 @@ export default function ContactPage() {
         <aside className="pt-1" aria-labelledby="direct-title">
           {profile.availability ? (
             <p className="mb-8 flex items-baseline gap-2.5 rounded-ui border border-line bg-surface px-4 py-3 text-[.9375rem]">
-              <span className="availability-dot size-[.55rem] flex-none -translate-y-px rounded-full bg-success" aria-hidden="true" />{profile.availability}
+              <span className="availability-dot size-[.55rem] flex-none -translate-y-px rounded-full bg-success" aria-hidden="true" />
+              <span className="wrap-anywhere">{profile.availability}</span>
             </p>
           ) : null}
           <h2 id="direct-title" className={subhead}>Email</h2>

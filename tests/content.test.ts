@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { profile, publicLinks } from '../content/profile.ts';
+import { headline, profile, publicLinks } from '../content/profile.ts';
 import { getNextProject, getProject, projects, type ProjectImage } from '../content/projects.ts';
+
+import { site } from '../lib/site.ts';
 
 const publicFile = (path: string) => new URL(`../public${path}`, import.meta.url);
 
@@ -51,10 +53,17 @@ test('next-project links cycle through every project', () => {
   assert.equal(getProject('does-not-exist'), undefined);
 });
 
+test('profile identity and required homepage copy come from the configured values', () => {
+  assert.equal(profile.name, site.name);
+  assert.equal(profile.headline, headline);
+  assert.ok(headline.trim());
+  assert.ok(profile.introduction.trim());
+  assert.match(profile.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+});
+
 test('no dead links ship: external links are absolute https and empty profile links are hidden', () => {
   for (const link of [...publicLinks, ...projects.flatMap(project => project.links)]) {
     assert.match(link.url, /^https:\/\//, link.url);
   }
   assert.ok(publicLinks.every(link => link.url.trim()));
-  assert.match(profile.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
 });

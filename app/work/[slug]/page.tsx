@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { PageHead } from '../../../components/page-head';
 import { ProjectImage } from '../../../components/project-image';
 import { SiteLink } from '../../../components/site-link';
+import { socialImagePath } from '../../../content/profile';
 import { getNextProject, getProject, projects } from '../../../content/projects';
 import { absoluteUrl, projectRoute } from '../../../lib/paths';
 import { site } from '../../../lib/site';
@@ -24,10 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  // Social networks generally reject SVG previews, so vector covers fall back to the site-wide PNG.
+  // Vector covers use the portfolio image when the owner has supplied one.
   const raster = /\.(png|jpe?g|webp)$/i.test(project.cover.src);
-  const image = site.url
-    ? [raster ? { url: `${site.url}${project.cover.src}`, alt: project.cover.alt } : { url: `${site.url}/og.png`, width: 1200, height: 630 }]
+  const image = site.url && (raster || socialImagePath)
+    ? [raster
+      ? { url: `${site.url}${project.cover.src}`, alt: project.cover.alt }
+      : { url: `${site.url}${socialImagePath}`, width: 1200, height: 630 }]
     : undefined;
   return {
     title: project.title,

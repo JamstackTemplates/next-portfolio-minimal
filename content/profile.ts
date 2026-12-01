@@ -1,7 +1,15 @@
-// Owner profile. Edit this file to make the portfolio yours.
-// Everything here is placeholder content for a fictitious person, "Jane Doe", and fictitious
-// "Acme" organisations, so it is obvious that none of it describes a real person or company.
-// Plain strings only: text is rendered as text, never as HTML.
+// Public identity and sample content for the portfolio.
+import { site } from '../lib/site.ts';
+
+export const headline: string = "Calm, durable software for small organisations.";
+export const introduction: string = "I’m an independent designer and developer. I make field tools, design systems and public information that has to work for everyone — on old phones, in poor signal and in a hurry.";
+export const publicEmail: string = "jane.doe@example.com";
+export const role: string = "Independent developer & interface designer";
+export const location: string = "Anytown — working remotely";
+export const availability: string = "Currently booking projects from early next quarter.";
+
+// Point this at your own 1200×630 social image when it is ready.
+export const socialImagePath: string = "/og.png";
 
 export interface ProfileLink {
   /** Visible link text, e.g. "GitHub". */
@@ -21,9 +29,9 @@ export interface Profile {
   /** Short specialism shown under your name. */
   role: string;
   location: string;
-  /** A few words set very large at the top of the home page. Keep it under about 50 characters. */
+  /** The main heading at the top of the home page. */
   headline: string;
-  /** One or two sentences under the headline; also the default site description. */
+  /** One or two sentences under the headline; also the fallback site description. */
   introduction: string;
   /** A short paragraph for the home page "About" summary. */
   summary: string;
@@ -44,21 +52,20 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  name: 'Jane Doe',
-  role: 'Independent developer & interface designer',
-  location: 'Anytown — working remotely',
-  headline: 'Calm, durable software for small organisations.',
-  introduction:
-    'I’m an independent designer and developer. I make field tools, design systems and public information that has to work for everyone — on old phones, in poor signal and in a hurry.',
+  name: site.name,
+  role,
+  location,
+  headline,
+  introduction,
   summary:
     'I work across the whole path from a rough idea to a maintained product — research, interface design and front-end engineering — usually as the only designer-developer on a small team. I prefer plain tools, readable code and interfaces that still make sense in a hurry.',
   biography: [
-    'I’m an independent developer and interface designer. For the past ten years I’ve worked with charities, co-operatives, public bodies and small product teams who need something built carefully rather than quickly forgotten.',
+    'For the past ten years I’ve worked with charities, co-operatives, public bodies and small product teams who need something built carefully rather than quickly forgotten.',
     'My background is in typography and print, which still shapes how I work: I start with the content and the reader’s situation, then choose the least complicated technology that will serve them well for years. Most of my projects are web applications, component libraries and data-heavy public information.',
     'I take on a small number of projects at a time so that each one gets proper attention, and I stay involved after launch when a client wants ongoing support.',
   ],
-  email: 'jane.doe@example.com',
-  availability: 'Currently booking projects from early next quarter.',
+  email: publicEmail,
+  availability,
   strengths: [
     {
       title: 'Interface design',

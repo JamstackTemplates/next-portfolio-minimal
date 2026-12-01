@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 const sectionTitle = 'section-title md:pt-1';
 
 export default function AboutPage() {
+  const profileDetails = [profile.role, profile.location].filter(Boolean).join('. ');
   return (
     <>
       <PageHead eyebrow="About" title={profile.name}>
-        <p>{profile.role}. {profile.location}.</p>
+        {profileDetails && <p className="wrap-anywhere">{profileDetails}.</p>}
       </PageHead>
 
       <section className="wrap pt-[clamp(2.5rem,5vw,3.5rem)] grid gap-x-12 gap-y-6 md:grid-cols-[minmax(10rem,1fr)_3fr]" aria-labelledby="bio-title">
@@ -72,7 +73,7 @@ export default function AboutPage() {
       <section className="wrap section-top grid gap-x-12 gap-y-6 md:grid-cols-[minmax(10rem,1fr)_3fr]" aria-labelledby="elsewhere-title">
         <h2 id="elsewhere-title" className={sectionTitle}>Elsewhere</h2>
         <ul className="grid gap-2.5">
-          <li><a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a className="text-link wrap-anywhere" href={`mailto:${profile.email}`}>{profile.email}</a></li>
           {publicLinks.map(link => <li key={link.url}><a className="text-link" href={link.url} rel="me noopener">{link.label}</a></li>)}
           <li><SiteLink href="/contact/" className="text-link">Project enquiries</SiteLink></li>
         </ul>

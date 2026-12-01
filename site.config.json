@@ -1,7 +1,8 @@
 {
-  "name": "Jane Doe — Portfolio",
+  "name": "Jane Doe",
   "description": "Independent developer and designer. Selected work and project enquiries.",
   "domain": "",
+  "timeZone": "",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

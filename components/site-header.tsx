@@ -12,9 +12,9 @@ export function SiteHeader() {
   return (
     <header>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5 xs:py-6">
-        <SiteLink href="/" className="flex items-center gap-2.5 py-1.5 text-[1.125rem] font-bold tracking-[-.02em] no-underline">
-          <span className="size-3 rounded-[2px] bg-accent" aria-hidden="true" />
-          {profile.name}
+        <SiteLink href="/" className="flex min-w-0 items-center gap-2.5 py-1.5 text-[1.125rem] font-bold tracking-[-.02em] no-underline">
+          <span className="size-3 shrink-0 rounded-[2px] bg-accent" aria-hidden="true" />
+          <span className="wrap-anywhere">{profile.name}</span>
         </SiteLink>
         <div className="ml-auto flex items-center gap-6 print:hidden">
           <nav aria-label="Main">

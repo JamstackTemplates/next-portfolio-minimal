@@ -1,0 +1,14 @@
+{
+  "domain": "zoehunt.example",
+  "values": {
+    "name": "Zoë Hunt",
+    "description": "Interface design & front-end development for cultural and public projects.",
+    "timeZone": "Australia/Perth",
+    "headline": "Make sense of complex work. Then make it usable.",
+    "introduction": "I help public-interest teams turn long forms and tangled workflows into straightforward products. My work brings together content design, prototyping & dependable front-end code.",
+    "email": "zoe@zoehunt.example",
+    "role": "Independent design & front-end consultant",
+    "location": "Perth — working with remote teams",
+    "availability": "Taking on one new collaboration later this year."
+  }
+}

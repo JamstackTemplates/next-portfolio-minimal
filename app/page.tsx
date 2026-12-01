@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ProjectList } from '../components/project-list';
 import { SiteLink } from '../components/site-link';
-import { profile } from '../content/profile';
+import { headline, profile } from '../content/profile';
 import { featuredProjects } from '../content/projects';
 import { absoluteUrl, projectRoute } from '../lib/paths';
 
@@ -10,26 +10,30 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const profileDetails = [profile.role, profile.location].filter(Boolean).join(', ');
   return (
     <>
       <section className="wrap pt-[clamp(2.5rem,7vw,5.5rem)]" aria-labelledby="intro-title">
         <div className="intro">
-          <p className="mb-[clamp(1.5rem,3vw,2.25rem)] flex flex-wrap items-center gap-x-5 gap-y-3 text-[.9375rem] text-muted">
-            {profile.availability ? (
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pr-3.5 pl-3 font-medium text-ink shadow-card">
-                <span className="availability-dot size-2 flex-none rounded-full bg-success" aria-hidden="true" />{profile.availability}
-              </span>
-            ) : null}
-            <span>{profile.role}, {profile.location}</span>
-          </p>
+          {(profile.availability || profileDetails) && (
+            <p className="mb-[clamp(1.5rem,3vw,2.25rem)] flex flex-wrap items-center gap-x-5 gap-y-3 text-[.9375rem] text-muted">
+              {profile.availability && (
+                <span className="inline-flex max-w-full items-start gap-2.5 rounded-full border border-line bg-surface py-1.5 pr-3.5 pl-3 font-medium text-ink shadow-card">
+                  <span className="availability-dot mt-[.48em] size-2 flex-none rounded-full bg-success" aria-hidden="true" />
+                  <span className="wrap-anywhere">{profile.availability}</span>
+                </span>
+              )}
+              {profileDetails && <span className="max-w-full wrap-anywhere">{profileDetails}</span>}
+            </p>
+          )}
 
-          <h1 id="intro-title" className="display max-w-[15ch] text-[clamp(2.75rem,8.4vw,7.25rem)]">
-            {profile.headline}
+          <h1 id="intro-title" className="display max-w-[15ch] text-[clamp(2.75rem,8.4vw,7.25rem)] wrap-anywhere">
+            {headline}
           </h1>
 
           <div className="mt-[clamp(2.5rem,6vw,4.5rem)] grid gap-x-[clamp(2rem,6vw,5rem)] gap-y-12 border-t-2 border-ink pt-[clamp(1.75rem,3.5vw,2.5rem)] md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
             <div>
-              <p className="max-w-[34rem] text-[clamp(1.125rem,1.7vw,1.3rem)] leading-[1.5] text-muted">{profile.introduction}</p>
+              <p className="max-w-[34rem] text-[clamp(1.125rem,1.7vw,1.3rem)] leading-[1.5] text-muted wrap-anywhere">{profile.introduction}</p>
               <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <SiteLink href="/work/" className="button">See selected work</SiteLink>
                 <SiteLink href="/contact/" className="text-link font-medium">Get in touch</SiteLink>

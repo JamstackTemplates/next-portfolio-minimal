@@ -15,5 +15,9 @@
     "theme": {
       "strategy": "media"
     }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "cfe855f162eb72fd702bf76a9a3c24ef6310fe28095d09c1d55ceb0ec1ff015a"
   }
 }

@@ -21,7 +21,9 @@ export function SiteFooter() {
           </ul>
         </div>
         <p className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line py-6 text-[.875rem] text-muted">
-          <span>© {year} {profile.name}, {profile.role.charAt(0).toLowerCase() + profile.role.slice(1)}</span>
+          <span className="wrap-anywhere">
+            © {year} {profile.name}{profile.role && `, ${profile.role.charAt(0).toLowerCase()}${profile.role.slice(1)}`}
+          </span>
           <span title="Made with love by jamstacks.net">with <span role="img" aria-label="love">❤️</span> <a className="no-underline hover:text-accent hover:underline" href="https://jamstacks.net">jamstacks.net</a></span>
         </p>
       </div>

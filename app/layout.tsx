@@ -5,27 +5,30 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteFooter } from '../components/site-footer';
 import { SiteHeader } from '../components/site-header';
-import { profile } from '../content/profile';
+import { profile, socialImagePath } from '../content/profile';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
 // Downloaded at build time and served from this site: visitors never contact Google.
 const grotesk = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' });
 
-// Absolute URLs only when the deployed URL is known at build time. Never fall back to localhost.
-const socialImage = site.url ? [{ url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` }] : undefined;
+const profileTitle = [profile.name, profile.role].filter(Boolean).join(' — ');
+const description = site.description || profile.introduction;
+const socialImage = site.url && socialImagePath
+  ? [{ url: `${site.url}${socialImagePath}`, width: 1200, height: 630, alt: profileTitle }]
+  : undefined;
 
 export const metadata: Metadata = {
-  title: { default: `${profile.name} — ${profile.role}`, template: `%s — ${profile.name}` },
-  description: site.description || profile.introduction,
+  title: { default: profileTitle, template: `%s — ${profile.name}` },
+  description,
   applicationName: site.name,
   authors: [{ name: profile.name }],
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
     siteName: site.name,
-    title: `${profile.name} — ${profile.role}`,
-    description: site.description || profile.introduction,
+    title: profileTitle,
+    description,
     ...(site.url ? { url: `${site.url}/` } : {}),
     images: socialImage,
   },
